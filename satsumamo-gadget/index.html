@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="さつまもガジェットが選ぶ、ガジェット・小物・デスク周りのおすすめ商品まとめ。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>さつまもガジェット｜おすすめ商品まとめ</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#201c17;background:#faf9f6;--ink:#201c17;--muted:#65594f;--line:#e6e0d8;--accent:#a43e19}
+body{margin:0;line-height:1.6}
+main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header{padding:clamp(1.35rem,5vw,3rem);border:1px solid var(--line);border-radius:2rem;background:linear-gradient(135deg,#fff 35%,#fff0df)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 .75rem}
+h1{margin:0;font-size:clamp(1.9rem,5.8vw,3.8rem);line-height:1.16;letter-spacing:-.045em;overflow-wrap:anywhere}
+h2,h3,p{margin-block:0}
+.sub{margin:.85rem 0;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted)}
+.note+.note{margin-top:.25rem}
+.controls{margin:1.5rem 0 .9rem}
+label{display:block;font-weight:750;font-size:.9rem;margin-bottom:.38rem}
+input,button,a.action{font:inherit}
+input[type=search]{display:block;width:min(100%,32rem);min-height:46px;padding:.65rem .9rem;border:1px solid #b7ada2;border-radius:.9rem;background:#fff;color:var(--ink)}
+button{cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.filters button{min-height:44px;border:1px solid #b7ada2;border-radius:99px;padding:.4rem .85rem;color:var(--ink);background:white;font-weight:650;font-size:.86rem}
+.filters button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #a43e19;outline-offset:3px}
+.results{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin:1rem 0 .6rem}
+.results h2{font-size:1.05rem}
+#count{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.85rem;list-style:none;padding:0;margin:0}
+.grid li{min-width:0;display:flex}
+.card{width:100%;display:flex;flex-direction:column;gap:.65rem;background:white;border:1px solid var(--line);border-radius:1.15rem;padding:1.05rem;overflow-wrap:anywhere;box-shadow:0 6px 16px #39281908}
+.card h3{font-size:1.13rem;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem;font-size:.77rem}
+.tag{border-radius:99px;background:#f4efe7;padding:.18rem .52rem;color:#584c41;font-weight:750}
+.tag.demo{background:#fff0e2;color:#873514}
+.reason{color:var(--muted);font-size:.92rem}
+.price{margin-top:auto;padding-top:.25rem;font-size:.88rem}
+.action{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border:0;border-radius:.68rem;padding:.45rem .85rem;background:var(--ink);color:white;text-decoration:none;font-weight:700;font-size:.88rem;text-align:center}
+.action:disabled{cursor:default;background:#eeeae4;color:#645a4f}
+.empty{background:white;border:1px dashed #b7ada2;padding:1.35rem;border-radius:1rem;color:var(--muted)}
+.empty button{min-height:44px;margin-top:.55rem;padding:.25rem .64rem;border:1px solid #b7ada2;border-radius:.55rem;background:white;color:var(--ink)}
+footer{color:var(--muted);font-size:.82rem;margin-top:1.45rem;display:flex;flex-direction:column;gap:.2rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Gear Guide</p>
+    <h1>さつまもガジェット</h1>
+    <p class="sub">ガジェット・小物・デスク周りのおすすめ商品まとめ。</p>
+    <p class="note">※本ページのリンクは楽天アフィリエイト広告を含みます。</p>
+    <p class="note">価格・クーポン・在庫は記載時点のものです。最新の情報は各リンク先でご確認ください。</p>
+  </header>
+  <section class="controls" aria-label="検索と絞り込み">
+    <label for="search">商品名・特徴を検索</label>
+    <input id="search" type="search" placeholder="例：マウス、ライト、掃除" autocomplete="off">
+    <div class="filters" role="group" aria-label="カテゴリ">
+      <button type="button" data-category="all" aria-pressed="true">すべて</button>
+      <button type="button" data-category="gear" aria-pressed="false">ガジェット</button>
+      <button type="button" data-category="small" aria-pressed="false">小物・便利グッズ</button>
+      <button type="button" data-category="desk" aria-pressed="false">デスク周り</button>
+    </div>
+  </section>
+  <section aria-labelledby="list-title">
+    <div class="results"><h2 id="list-title">商品リスト</h2><p id="count" role="status" aria-atomic="true"></p></div>
+    <ul id="cards" class="grid" aria-labelledby="list-title"></ul>
+    <div id="empty" class="empty" hidden>
+      <p id="empty-text">条件に合う商品はありません。</p>
+      <button id="reset" type="button">絞り込みを解除</button>
+    </div>
+  </section>
+  <noscript><p class="empty">検索と商品カードを表示するにはJavaScriptを有効にしてください。</p></noscript>
+  <footer>
+    <p>さつまもガジェット｜おすすめ商品まとめ（最終更新：2026年12月20日）</p>
+    <p>※本ページのリンクは楽天アフィリエイト広告を含みます。</p>
+  </footer>
+</main>
+
+<!-- 編集用：以下のJSON配列を編集してください。
+category は gear / small / desk。price は確認済みの価格（未確認なら空欄）。
+demo は架空なら true、実物として確認済みなら明示的に false。
+url には楽天アフィリエイトの短縮リンク（https://a.r10.to/...）か商品ページ（https://item.rakuten.co.jp/<shop>/<item>/）を指定するとボタンがリンクになります。
+JSON中に半角の「<」を書きたい場合は Unicode エスケープ（\u003c）にしてください。 -->
+<script id="products" type="application/json">
+[
+  {"category":"gear","name":"llano ワイヤレスHDMI 無線送受信機セット","reason":"最大50mの無線伝送に対応したHDMI送受信機セット。1080P・2.4G/5GHzの超低遅延・音画同期でミラー＆拡張モードに対応。Wi-Fi設定不要・Type-C充電・日本技適認証・1年保証。VGP2026受賞・ランキング1位。★4.28（330件）。","price":"11,990円（税込・送料無料）","url":"https://a.r10.to/hgfg7a","demo":false},
+  {"category":"gear","name":"ASKRTECH Bluetooth スピーカー（BLENCK H13）","reason":"Bluetooth 5.3・IPX7防水・10W・最大36時間再生（商品仕様）。TFカード/USB接続に対応。楽天1位。★4.30（684件）。","price":"3,680円（税込・送料無料／クーポン利用で2,680円・リンク先で確認）","url":"https://a.r10.to/h5zEJD","demo":false},
+  {"category":"desk","name":"PCライト モニターライト 大（wasser）","reason":"最大300lm（白熱電球40W相当）・5段階調光・4パターン調色（約3,000K〜6,500K）。USB給電（DC5V/1A）・約H115×W455×D120mm・約505g・アルミ／ナイロン・1年保証。★4.26（182件）。","price":"3,980円（税込・送料無料）","url":"https://a.r10.to/hHJH8Q","demo":false},
+  {"category":"desk","name":"Bluetooth マウス 超薄型 静音（BLENCK／ASKRTECH Q23/B107）","reason":"超薄型・静音タイプ。2.4GHzワイヤレス（USBレシーバー付き）／B107はBluetooth 5.2＋2.4GHz対応で通信距離は最大約10m。3段階DPI・50万回クリックテスト・約2時間充電で7〜10日使用可能・90日保証。★4.27（2,883件）。","price":"1,380円（税込・送料無料／タイプ・カラーで価格変動あり）","url":"https://a.r10.to/h5yFAk","demo":false},
+  {"category":"gear","name":"電動エアダスター コードレス（MSCIEN MS-P100）","reason":"4段階風量・USB-C充電・LEDライト付き・約225g・連続1〜3時間。キーボードや車内のホコリ掃除に。予約商品（12月下旬頃出荷）。★4.80（20件）。","price":"3,980円（税込・送料無料／メーカー希望小売価格9,859円）","url":"https://a.r10.to/hgS7VC","demo":false},
+  {"category":"small","name":"隙間掃除ブラシ J字型 ロングハンドル（NISHIZARC atOne）","reason":"水回りやサッシのすき間掃除向けのJ字型ブラシ。全長約245mm／ブラシ長約85mm／ブラシ幅約25mm・ハンドル材質201ステンレス鋼。★4.55（554件）。","price":"1,280円（ナイロンブラシ・税込・送料無料）","url":"https://a.r10.to/hF07xp","demo":false},
+  {"category":"gear","name":"加湿器 9L AIスマート（Deli shop LH-2210）","reason":"9L大容量のAIスマート加湿器。送料無料・連続週間1位。★4.45（5,158件）。","price":"14,900円〜（クーポン利用で7,003円〜）","url":"https://a.r10.to/hg3DEe","demo":false},
+  {"category":"gear","name":"パネルヒーター 足元ヒーター（atRise Y0731）","reason":"足元を暖めるパネルヒーター。★4.50（7,036件）。","price":"8,980円〜","url":"https://a.r10.to/hgSOMI","demo":false},
+  {"category":"gear","name":"電気毛布 ふわとろ（Hitidear cozywave-g1）","reason":"ふわとろ素材の電気毛布。送料無料・楽天1位。★4.55（4,202件）。","price":"12,900円〜（クーポン利用で5,805円〜）","url":"https://a.r10.to/hghEs3","demo":false},
+  {"category":"small","name":"MSCIEN コンセントカバー延長コード（YP09）","reason":"コンセントカバー一体型の延長コード。2025年上半期ランキング受賞。★4.42（1,219件）。","price":"2,980円〜","url":"https://a.r10.to/h5t3nX","demo":false},
+  {"category":"gear","name":"モバイルバッテリー 23,600mAh（P60 / P60 Pro・古宮shop）","reason":"23,600mAhの大容量モバイルバッテリー。楽天1位受賞。★4.52（7,163件）。","price":"2,980円〜（クーポン利用で最安2,380円）","url":"https://a.r10.to/hgAeNm","demo":false},
+  {"category":"desk","name":"真空吸着スマホホルダー（MID・nicoselection）","reason":"真空吸着タイプのスマホホルダー。ランキング入賞370冠。★4.47（6,903件）。","price":"2,480円〜（ワイヤレス充電タイプ3,980円）","url":"https://a.r10.to/hR9nz8","demo":false}
+]
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const search = el("search"), cards = el("cards"), empty = el("empty");
+const filters = [...document.querySelectorAll("[data-category]")];
+const labels = new Map(filters.map(button => [button.dataset.category, button.textContent]));
+const str = value => typeof value === "string" ? value.trim() : "";
+const normalize = value => str(value).normalize("NFKC").toLowerCase();
+let data = [], selected = "all", dataError = false;
+
+try {
+  const raw = JSON.parse(el("products").textContent);
+  if (!Array.isArray(raw)) throw new TypeError("Expected array");
+  data = raw.filter(item => item && item.category !== "all" && labels.has(item.category)
+    && str(item.name) && str(item.reason));
+} catch {
+  dataError = true;
+}
+function make(tag, text, klass) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (klass) node.className = klass;
+  return node;
+}
+function productLink(value) {
+  try {
+    const u = new URL(str(value));
+    if (u.protocol !== "https:" || u.port || u.username || u.password) return "";
+    if (u.hostname === "item.rakuten.co.jp" && /^\/[^/]+\/[^/]+\/?$/.test(u.pathname))
+      return u.href;
+    if (u.hostname === "a.r10.to" && /^\/[A-Za-z0-9]+\/?$/.test(u.pathname))
+      return u.href;
+  } catch {}
+  return "";
+}
+function card(item) {
+  const li = make("li"), article = make("article", "", "card");
+  const name = str(item.name), demo = item.demo !== false;
+  const meta = make("p", "", "meta");
+  meta.append(make("span", labels.get(item.category), "tag"));
+  if (demo) meta.append(make("span", "架空サンプル", "tag demo"));
+  const url = demo ? "" : productLink(item.url);
+  const action = make(url ? "a" : "button", url ? "楽天で見る ↗" : "リンク準備中", "action");
+  if (url) {
+    action.href = url;
+    action.target = "_blank";
+    action.rel = "noopener noreferrer";
+    action.setAttribute("aria-label", name + "を楽天で見る（新しいタブ）");
+  } else { action.type = "button"; action.disabled = true; }
+  article.append(meta, make("h3", name), make("p", str(item.reason), "reason"),
+    make("p", "価格：" + (demo ? "未掲載" : str(item.price) || "未掲載"), "price"), action);
+  li.append(article);
+  return li;
+}
+function render() {
+  const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+  const matches = data.filter(item => (selected === "all" || item.category === selected)
+    && terms.every(term => normalize([item.name,item.reason,labels.get(item.category)].join(" ")).includes(term)));
+  cards.replaceChildren(...matches.map(card));
+  cards.hidden = !matches.length;
+  empty.hidden = Boolean(matches.length);
+  el("count").textContent = dataError ? "商品データを読み込めません" : matches.length + "件";
+  el("empty-text").textContent = dataError ? "HTML内の商品JSONを確認してください。"
+    : !data.length ? "商品はまだ登録されていません。" : "条件に合う商品はありません。";
+  el("reset").hidden = !data.length || (!terms.length && selected === "all");
+  for (const button of filters) button.setAttribute("aria-pressed", String(button.dataset.category === selected));
+}
+for (const button of filters) button.addEventListener("click", () => {
+  selected = button.dataset.category;
+  render();
+});
+search.addEventListener("input", event => { if (!event.isComposing) render(); });
+search.addEventListener("compositionend", render);
+el("reset").addEventListener("click", () => {
+  search.value = "";
+  selected = "all";
+  render();
+  search.focus();
+});
+render();
+</script>
+</body>
+</html>
